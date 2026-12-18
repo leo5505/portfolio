@@ -1,18 +1,18 @@
 ---
 layout: post 
-title: Portfolio Home 
+title: About Me 
 hide: true
 show_reading_time: false
 ---
 
-Hi! My name is [Your Full Name]
+Hi! My name is [Lucas Oropilla]
 
 ### Development Environment
 
 
 <!-- markdownlint-disable MD033 MD046 -->
 
-Hi! My name is [Your Full Name]
+Hi! My name is [Lucas Oropilla]
 
 ## Learning Buttons
 
@@ -103,3 +103,17 @@ Hi! My name is [Your Full Name]
 
 <br>
 <!-- markdownlint-enable MD033 MD046 -->
+## Hello! I'm [Lucas Oropila]
+
+I am a student at [Del Norte High School] currently taking **[CSSE]**. I'm using this site to track my coding journey, build web applications, and document my projects.
+
+### What I'm Learning
+* **Languages:** Python, JavaScript, HTML, CSS
+* **Tools:** Visual Studio Code, Git, GitHub Pages, Jupyter Notebooks
+
+### About Me Outside of Coding
+* **Hobbies & Interests:** [Soccer, Lacrosse, Padres, Gaming, Anime, Photography, Cooking, etc]
+* **Fun Fact:** [Aspiring to become an MLB]
+
+### Links
+* [Check out my GitHub](https://github.com)

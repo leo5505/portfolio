@@ -2,6 +2,7 @@
 // when a field really changed, and saves only those fields.
 import { ACCOUNT_FIELDS, changedFields } from './profile-model.js';
 
+
 // Flask keeps the profile, and a site that runs Spring keeps a copy there too, so a field
 // is saved to Flask and, when springEnabled, to Spring.
 async function saveField({ pythonURI, javaURI, springEnabled, putUpdate, postUpdate }, key, value) {
@@ -20,14 +21,26 @@ async function loadAccount({ pythonURI, fetchOptions }) {
         if (!response.ok) throw new Error(`the server answered ${response.status}`);
         const { name, uid, email, sid, school } = await response.json();
         return { name, uid, email, sid, school };
+
+// The student's details, or null when they can't be loaded.
+async function loadAccount(profile) {
+    try {
+        return await profile.loadAccount();
+
     } catch (error) {
         console.error('Error loading the account:', error);
         return null;
     }
 }
 
+
 // Resolves with the loaded details, or null when the student isn't signed in.
 export async function initAccountForm({ api, form, saveButton, status, onSaved }) {
+
+// Resolves with the loaded details, or null when the student isn't signed in. Each field is
+// saved through the profile: to Flask and, on a site that runs Spring, to Spring's copy too.
+export async function initAccountForm({ profile, form, saveButton, status, onSaved }) {
+
     const inputFor = field => document.getElementById(field.inputId);
     const readValues = () => Object.fromEntries(ACCOUNT_FIELDS.map(field => [field.key, inputFor(field).value]));
     // The values the page loaded. Compared only after they arrive: comparing against the
@@ -64,7 +77,11 @@ export async function initAccountForm({ api, form, saveButton, status, onSaved }
         try {
             for (const field of ordered) {
                 const value = values[field.key].trim();
+
                 await saveField(api, field.key, value);
+
+                await profile.saveField(field.key, value);
+
                 loaded[field.key] = value;
             }
         } catch (error) {
@@ -79,7 +96,11 @@ export async function initAccountForm({ api, form, saveButton, status, onSaved }
         else if (fields.some(field => field.reloadsPage)) window.location.reload();
     });
 
+
     const found = await loadAccount(api);
+
+    const found = await loadAccount(profile);
+
     if (!found?.uid) {
         status.textContent = "Couldn't load your account. Are you signed in?";
         return null;

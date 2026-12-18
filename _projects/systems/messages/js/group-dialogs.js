@@ -1,8 +1,16 @@
+
 // The group dialogs: find a group to join or make a new one, see and change a group's
 // members, and share files with a group. Leaving a group is a button in the conversation
 // header (messages-page.js). Deleting one starts at the bottom of Members, for site
 // admins only, and is confirmed in delete-group.js.
 import { button, cell, createDialog, saveFile } from './dialogs.js';
+
+// The group dialogs: find a group to join or make a new one, and see and change a group's
+// members. Leaving a group is a button in the conversation header (messages-page.js).
+// Deleting one starts at the bottom of Members, for site admins only, and is confirmed in
+// delete-group.js. Shared files are the Shared panel's (conversation-panel.js).
+import { button, cell, createDialog } from './dialogs.js';
+
 import {
   canDeleteGroup, deleteGroupWarning, groupSubtitle, isClassGroup, isCourseChannel, isGroupMember, sortGroups,
 } from './messages-model.js';
@@ -336,3 +344,4 @@ export function initFiles({ elements, api }) {
     },
   };
 }
+

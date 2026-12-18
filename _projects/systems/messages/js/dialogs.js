@@ -32,6 +32,7 @@ export function createDialog(modal, { onClose } = {}) {
   return { open, close, isOpen: () => !modal.classList.contains('hidden') };
 }
 
+
 // Turns one entry from /api/groups/chat/{id}/files into a download. Lives here rather
 // than in group-dialogs.js because the Files dialog and the chat log (thread.js, where
 // a shared file appears as a line you can click) both need it.
@@ -45,6 +46,19 @@ export function saveFile(file) {
   link.click();
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 0);
+
+// Saves a Blob as a download named `filename` (its last path part). The URL is let go a
+// minute later, not at once: Safari can still be reading a big file when click() returns.
+export function saveBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = downloadName(filename);
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+
 }
 
 // Reads an image file and returns a data URL, downscaled so the long edge is at most

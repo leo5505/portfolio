@@ -360,7 +360,7 @@ export function startLoginPage({
                 callback: handleGoogleSignIn
             });
         }
-    });
+ 
 
     // Signs in to Flask, and to Spring at the same time when the site has it, and only redirects after
     // both finish. When Flask refuses, the error shows in #message and the page stays put.
